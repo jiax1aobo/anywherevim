@@ -1,0 +1,33 @@
+{
+  "plugins": {
+    "catppuccin": {
+      "rev": "426dbebe06b5c69fd846ceb17b42e12f890aedf1",
+      "src": "https://gitcode.com/gh_mirrors/nv/nvim"
+    },
+    "nvim-dap": {
+      "rev": "4f5deb110d9ff8994d96c21df95e2271d11214f9",
+      "src": "https://gitcode.com/gh_mirrors/nv/nvim-dap"
+    },
+    "nvim-dap-ui": {
+      "rev": "727c032a8f63899baccb42a1c26f27687e62fc5e",
+      "src": "https://gitcode.com/gh_mirrors/nv/nvim-dap-ui"
+    },
+    "nvim-dap-view": {
+      "rev": "e44892210cfa98d23bf22b82b345213d742b9bee",
+      "src": "https://gitcode.com/gh_mirrors/nv/nvim-dap-view",
+      "version": "1.0.0 - 2.0.0"
+    },
+    "nvim-dap-virtual-text": {
+      "rev": "fbdb48c2ed45f4a8293d0d483f7730d24467ccb6",
+      "src": "https://gitcode.com/gh_mirrors/nv/nvim-dap-virtual-text"
+    },
+    "nvim-nio": {
+      "rev": "21f5324bfac14e22ba26553caf69ec76ae8a7662",
+      "src": "https://github.com/nvim-neotest/nvim-nio"
+    },
+    "nvim-treesitter": {
+      "rev": "4916d6592ede8c07973490d9322f187e07dfefac",
+      "src": "https://gitcode.com/GitHub_Trending/nv/nvim-treesitter"
+    }
+  }
+}
