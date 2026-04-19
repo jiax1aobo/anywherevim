@@ -166,8 +166,10 @@ require("nvim-treesitter").install({
 
 -- ## File Explorer
 
-vim.pack.add({ { src = ghm("oi/oil.nvim") } })
-require("oil").setup()
+vim.pack.add({{src=ghm('min/mini.files')}})
+require('mini.files').setup({})
+vim.keymap.set('n', '<leader>me', function() MiniFiles.open() end, {desc='MiniFiles: open'})
+vim.keymap.set('n', '<leader>ms', function() MiniFiles.synchronize() end, {desc='MiniFiles: open'})
 
 -- ## Status Line
 

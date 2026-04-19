@@ -8,6 +8,10 @@
       "rev": "f4f791f67e70d378a754d02da068231d2352e5bc",
       "src": "https://gitcode.com/GitHub_Trending/lu/lualine.nvim"
     },
+    "mini.files": {
+      "rev": "ced297546b8fdb8e215d416d4753a735514a2fe0",
+      "src": "https://gitcode.com/gh_mirrors/min/mini.files"
+    },
     "nvim-dap": {
       "rev": "4f5deb110d9ff8994d96c21df95e2271d11214f9",
       "src": "https://gitcode.com/gh_mirrors/nv/nvim-dap"
