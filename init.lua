@@ -11,10 +11,14 @@ vim.opt.tabstop = 4
 vim.opt.softtabstop = 4
 vim.opt.shiftwidth = 4
 vim.opt.expandtab = true
+-- vim.opt.winborder = 'rounded'  与 smear-cursor 冲突
+vim.opt.ignorecase = true
+vim.opt.smartcase = true
+vim.opt.foldmethod = 'expr'
+vim.opt.foldexpr = 'nvim_treesitter#foldexpr()'
+vim.opt.foldlevel = 99
 vim.opt.mouse = "a"
 vim.opt.clipboard = "unnamedplus"
--- vim.splitright = true
--- vim.splitbelow = true
 vim.g.mapleader = " "
 
 -- =====================
@@ -31,17 +35,13 @@ vim.api.nvim_create_autocmd("LspAttach", {
 					vim.lsp.inlay_hint.enable(not vim.lsp.inlay_hint.is_enabled({ bufnr = event.buf }))
 				end, { buffer = event.buf, desc = "LSP: toggle inlay hint" })
 			end
-			if client:supports_method("textDocument/foldingRange") then
-				local win = vim.api.nvim_get_current_win()
-				vim.wo[win][0].foldexpr = "v:lua.vim.lsp.foldexpr()"
-			end
 		end
 
 		vim.keymap.set("n", "gd", vim.lsp.buf.definition, { buffer = event.buf, desc = "LSP: goto definition" })
 		vim.keymap.set("n", "gD", vim.lsp.buf.declaration, { buffer = event.buf, desc = "LSP: goto declaration" })
 		vim.diagnostic.config({
 			virtual_text = true,
-			virtual_false = false,
+			virtual_line = false,
 			float = { source = true },
 		})
 	end,
@@ -62,7 +62,7 @@ vim.lsp.config("lua_ls", {
 vim.lsp.enable("clangd")
 vim.lsp.config("clangd", {
 	filetypes = { "c", "cpp" },
-	cmd = { "clangd" },
+	cmd = { "clangd", "--clang-tidy" },
 	root_markers = {
 		".clangd",
 		".clangd-tidy",
@@ -80,9 +80,7 @@ vim.lsp.config("cmake", {
 	filetypes = { "cmake" },
 	cmd = { "cmake-language-server" },
 	root_markers = {
-		"CMakePresets.json",
-		"CTestConfig.cmake",
-		"build",
+		"CMakePresets.json", "CTestConfig.cmake", "build",
 		"cmake-build-debug",
 		"cmake-build-release",
 		"cmake",
@@ -137,8 +135,7 @@ dap.listeners.before.event_exited.dapui_config = function()
 	dapui.close()
 end
 vim.fn.sign_define("DapBreakpoint", { text = "⭕️", texthl = "DapBreakpoint", linehl = "", numhl = "DapBreakpoint" })
-vim.fn.sign_define("DapBreakpointCondition", {
-	text = "⭕️",
+vim.fn.sign_define("DapBreakpointCondition", { text = "⭕️",
 	texthl = "DapBreakpointCondition",
 	linehl = "DapBreakpointCondition",
 	numhl = "DapBreakpointCondition",
@@ -159,9 +156,24 @@ vim.cmd.hi("comment gui=none")
 
 -- ## TreeSitter
 
-vim.pack.add({ { src = ght("nv/nvim-treesitter") } })
+vim.pack.add( { { src = ght("nv/nvim-treesitter") } })
 require("nvim-treesitter").install({
 	"cmake",
+})
+vim.api.nvim_create_autocmd('FileType', {
+    pattern = {'lua', 'c', 'cpp', 'cmake', 'markdown', 'vim'},
+    group = vim.api.nvim_create_augroup('tree-sitter-setup', {clear = true}),
+    callback = function()
+        vim.treesitter.start()
+        vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+    end,
+})
+
+-- ## Complete
+
+vim.pack.add({{src=ght('bl/blink.cmp'), version=vim.version.range('1.*')}})
+require('blink.cmp').setup({
+    fuzzy = { implementation = 'rust' }
 })
 
 -- ## File Explorer
@@ -171,12 +183,15 @@ require('mini.files').setup({})
 vim.keymap.set('n', '<leader>me', function() MiniFiles.open() end, {desc='MiniFiles: open'})
 vim.keymap.set('n', '<leader>ms', function() MiniFiles.synchronize() end, {desc='MiniFiles: open'})
 
--- ## Status Line
+-- ## Status & Buffer & Tab
 
 vim.pack.add({{src = ghm('nv/nvim-web-devicons')}})
 require('nvim-web-devicons').setup()
 vim.pack.add({{src= ght('lu/lualine.nvim')}})
 require('lualine').setup()
+vim.pack.add({{src= ghm('bu/bufferline.nvim')}})
+vim.opt.termguicolors = true
+require('bufferline').setup()
 
 -- ## Cursor animate
 

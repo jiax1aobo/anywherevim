@@ -1,5 +1,14 @@
 {
   "plugins": {
+    "blink.cmp": {
+      "rev": "78336bc89ee5365633bcf754d93df01678b5c08f",
+      "src": "https://gitcode.com/GitHub_Trending/bl/blink.cmp",
+      "version": "1.0.0 - 2.0.0"
+    },
+    "bufferline.nvim": {
+      "rev": "9f0826ae6adfd836a23bf8a4910e3c07450211f4",
+      "src": "https://gitcode.com/gh_mirrors/bu/bufferline.nvim"
+    },
     "catppuccin": {
       "rev": "426dbebe06b5c69fd846ceb17b42e12f890aedf1",
       "src": "https://gitcode.com/gh_mirrors/nv/nvim"
